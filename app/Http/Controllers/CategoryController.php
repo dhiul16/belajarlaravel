@@ -11,7 +11,11 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        //
+        $data_kategori = CategoryProduct::paginate(5);
+
+        return view('pages.category.show', [
+            'data_kategori' => $data_kategori
+        ]);
     }
 
     /**
