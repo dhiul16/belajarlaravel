@@ -21,10 +21,9 @@
                 </tr>
             </thead>
             <tbody>
-                @forelse ($kategori as $item)
+                @forelse ($data_kategori as $item)
                 <tr>
-                    <th scope="row">{{($kategori->perPage() * ($kategori->currentPage()-1)) +
-                        $loop->iteration}}</th>
+                    <th scope="row">{{($data_kategori->perPage() * ($data_kategori->currentPage()-1)) + $loop->iteration}}</th>
                     <td>{{ $item->category_name }}</td>
                     <td>{{ $item->description }}</td>
                     <td>
@@ -40,10 +39,10 @@
             </tbody>
         </table>
         <div>
-            {{ $kategori->links('pagination::bootstrap-5') }}
-            Halaman : {{ $kategori->currentPage() }} <br />
-            Jumlah Data : {{ $kategori->total() }} <br />
-            Data Per Halaman : {{ $kategori->perPage() }} <br />
+            {{ $data_kategori->links('pagination::bootstrap-5') }}
+            Halaman : {{ $data_kategori->currentPage() }} <br />
+            Jumlah Data : {{ $data_kategori->total() }} <br />
+            Data Per Halaman : {{ $data_kategori->perPage() }} <br />
         </div>
     </div>
 </div>
